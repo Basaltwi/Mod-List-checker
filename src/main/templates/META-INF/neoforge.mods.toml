@@ -1,0 +1,28 @@
+modLoader="javafml"
+loaderVersion="[1,)"
+license="MIT"
+
+[[mods]]
+modId="modlistcheck"
+version="1.0.0"
+displayName="Mod List Check"
+description='''
+Remembers which mods each world uses and lists the missing ones.
+'''
+
+[[mixins]]
+config="modlistcheck.mixins.json"
+
+[[dependencies.modlistcheck]]
+modId="neoforge"
+type="required"
+versionRange="[21.1,)"
+ordering="NONE"
+side="CLIENT"
+
+[[dependencies.modlistcheck]]
+modId="minecraft"
+type="required"
+versionRange="[1.21.1]"
+ordering="NONE"
+side="CLIENT"
