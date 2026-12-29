@@ -17,7 +17,7 @@ import java.util.Map;
 
 /** Reads and writes modlistcheck.json inside a world folder. */
 public final class ModListStore {
-    public record Entry(String id, String name, String version) {}
+    public record Entry(String id, String name, String version, String file) {}
 
     private static final Logger LOGGER = LogUtils.getLogger();
     private static final String FILE = "modlistcheck.json";
@@ -39,7 +39,8 @@ public final class ModListStore {
         ModList.get().getMods().forEach(info -> {
             String id = info.getModId();
             if (!id.equals("minecraft") && !id.equals("neoforge")) {
-                mods.put(id, new Entry(id, info.getDisplayName(), info.getVersion().toString()));
+                mods.put(id, new Entry(id, info.getDisplayName(), info.getVersion().toString(),
+                        info.getOwningFile().getFile().getFileName()));
             }
         });
         save(worldDir, new ArrayList<>(mods.values()));

@@ -46,7 +46,9 @@ public class MissingModsScreen extends Screen {
 
     private String asText() {
         return missing.stream()
-                .map(mod -> mod.name() + " " + mod.version() + " (" + mod.id() + ")")
+                .map(mod -> mod.name() + " " + mod.version() + " (" + mod.id() + ")"
+                        // Lists saved by the first version have no filename.
+                        + (mod.file() == null ? "" : " - " + mod.file()))
                 .collect(Collectors.joining("\n"));
     }
 
